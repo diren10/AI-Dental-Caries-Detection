@@ -11,10 +11,7 @@ st.set_page_config(
 
 @st.cache_resource
 def load_model():
-    model_path = (
-        Path(__file__).resolve().parent
-        / "runs/detect/caries_extended_training/weights/best.pt"
-    )
+    model_path = Path(__file__).resolve().parent / "best.pt"
     return YOLO(str(model_path))
 
 model = load_model()
@@ -61,7 +58,7 @@ if uploaded_file is not None:
                 source=image,
                 conf=confidence,
                 imgsz=640,
-                device="mps",
+                device="cpu",
                 verbose=False
             )
 
